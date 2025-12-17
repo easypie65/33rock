@@ -1,0 +1,480 @@
+ import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight, Users, Target, FileText, TrendingUp, Lightbulb, CheckCircle, AlertCircle, HelpCircle, Heart } from 'lucide-react';
+
+const PresentationApp = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const slides = [
+    // Slide 1: 제목
+    {
+      title: "대통령 지지율과 여당 지지율의 상관관계",
+      content: (
+        <div className="relative flex flex-col items-center justify-center h-full overflow-hidden">
+          {/* 배경 장식 */}
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute top-10 left-10 w-32 h-32 bg-blue-200 rounded-full opacity-30 animate-pulse"></div>
+            <div className="absolute top-40 right-20 w-24 h-24 bg-purple-200 rounded-full opacity-40 animate-pulse" style={{animationDelay: '1s'}}></div>
+            <div className="absolute bottom-20 left-40 w-28 h-28 bg-pink-200 rounded-full opacity-30 animate-pulse" style={{animationDelay: '2s'}}></div>
+            <div className="absolute bottom-40 right-32 w-36 h-36 bg-indigo-200 rounded-full opacity-25 animate-pulse" style={{animationDelay: '1.5s'}}></div>
+            
+            {/* 작은 점들 */}
+            <div className="absolute top-1/4 left-1/4 w-3 h-3 bg-blue-400 rounded-full opacity-60"></div>
+            <div className="absolute top-1/3 right-1/3 w-2 h-2 bg-purple-400 rounded-full opacity-60"></div>
+            <div className="absolute bottom-1/4 left-1/3 w-3 h-3 bg-pink-400 rounded-full opacity-60"></div>
+            <div className="absolute bottom-1/3 right-1/4 w-2 h-2 bg-indigo-400 rounded-full opacity-60"></div>
+          </div>
+
+          <div className="relative z-10 text-center space-y-6 px-8">
+            {/* 상단 장식 */}
+            <div className="flex items-center justify-center space-x-4 mb-8">
+              <div className="h-1 w-20 bg-gradient-to-r from-transparent via-blue-400 to-blue-600 rounded"></div>
+              <TrendingUp className="w-12 h-12 text-blue-600" />
+              <div className="h-1 w-20 bg-gradient-to-l from-transparent via-purple-400 to-purple-600 rounded"></div>
+            </div>
+
+            {/* 메인 제목 */}
+            <div className="bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+              <h1 className="text-7xl font-extrabold leading-tight">
+                대통령 지지율과
+              </h1>
+              <h1 className="text-7xl font-extrabold leading-tight mt-2">
+                여당 지지율의
+              </h1>
+              <h1 className="text-7xl font-extrabold leading-tight mt-2">
+                상관관계
+              </h1>
+            </div>
+
+            {/* 중간 장식선 */}
+            <div className="flex items-center justify-center space-x-2 py-6">
+              <div className="h-0.5 w-12 bg-gradient-to-r from-blue-400 to-purple-400 rounded"></div>
+              <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
+              <div className="h-0.5 w-12 bg-gradient-to-r from-purple-400 to-pink-400 rounded"></div>
+            </div>
+
+            {/* 팀 정보 */}
+            <div className="space-y-3 mt-8">
+              <div className="inline-block bg-gradient-to-r from-blue-500 to-purple-500 text-white px-8 py-3 rounded-full text-3xl font-bold shadow-lg">
+                보라 모둠
+              </div>
+              <p className="text-2xl text-gray-600 font-semibold mt-4">
+                중학교 3학년 수학 프로젝트
+              </p>
+            </div>
+
+            {/* 하단 아이콘 장식 */}
+            <div className="flex items-center justify-center space-x-6 mt-12 pt-8">
+              <div className="flex flex-col items-center">
+                <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+                  <span className="text-3xl">📊</span>
+                </div>
+                <span className="text-xs text-gray-500 mt-2 font-semibold">데이터</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+                  <span className="text-3xl">📈</span>
+                </div>
+                <span className="text-xs text-gray-500 mt-2 font-semibold">분석</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <div className="w-16 h-16 bg-gradient-to-br from-pink-400 to-pink-600 rounded-xl flex items-center justify-center shadow-lg">
+                  <span className="text-3xl">🔍</span>
+                </div>
+                <span className="text-xs text-gray-500 mt-2 font-semibold">발견</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+    },
+    // Slide 2: 조원 소개
+    {
+      title: "조원 소개",
+      content: (
+        <div className="flex flex-col items-center justify-center h-full">
+          <Users className="w-24 h-24 text-blue-500 mb-8" />
+          <h2 className="text-4xl font-bold mb-12 text-gray-800">팀원과 역할</h2>
+          <div className="bg-blue-50 rounded-2xl p-12 max-w-3xl">
+            <div className="text-center space-y-4">
+              <p className="text-3xl font-semibold text-blue-700">이낙연</p>
+              <div className="space-y-3 text-xl text-gray-700 mt-6">
+                <p>📊 데이터 수집</p>
+                <p>🔍 데이터 분석</p>
+                <p>📑 발표 자료 제작</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+    },
+    // Slide 3: 주제 선정 이유
+    {
+      title: "주제 선정 이유",
+      content: (
+        <div className="flex flex-col justify-center h-full px-12">
+          <Target className="w-20 h-20 text-blue-500 mb-6" />
+          <h2 className="text-4xl font-bold mb-8 text-gray-800">왜 이 주제를 선택했을까요?</h2>
+          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-10 space-y-6 text-xl leading-relaxed text-gray-700">
+            <p className="text-2xl font-semibold text-blue-700 mb-4">🤔 우리의 궁금증</p>
+            <p>대통령의 정치 행보가 마음에 안 들 때, 국민들은 대통령뿐만 아니라 <span className="font-bold text-blue-600">여당도 함께 비판</span>합니다.</p>
+            <p className="mt-6">이번 실험을 통해서 <span className="font-bold text-indigo-600">국민들의 인식이 어떤지</span> 살펴보고, 둘 사이의 <span className="font-bold text-indigo-600">어떤 관계가 있을지</span> 알아내고 싶습니다.</p>
+          </div>
+        </div>
+      )
+    },
+    // Slide 4: 가설
+    {
+      title: "가설",
+      content: (
+        <div className="flex flex-col items-center justify-center h-full">
+          <Lightbulb className="w-24 h-24 text-yellow-500 mb-8" />
+          <h2 className="text-4xl font-bold mb-12 text-gray-800">우리의 가설</h2>
+          <div className="bg-yellow-50 border-4 border-yellow-400 rounded-2xl p-12 max-w-4xl">
+            <p className="text-3xl font-bold text-center text-gray-800 leading-relaxed">
+              대통령 지지율이 하락하면<br/>
+              <span className="text-yellow-600">여당 지지율도 함께 하락</span>할 것이다
+            </p>
+            <p className="text-xl text-gray-600 text-center mt-8">
+              📉 양의 상관관계가 있을 것으로 예상
+            </p>
+          </div>
+        </div>
+      )
+    },
+    // Slide 5: 자료 수집 방법
+    {
+      title: "자료 수집 방법",
+      content: (
+        <div className="flex flex-col justify-center h-full px-12">
+          <FileText className="w-20 h-20 text-blue-500 mb-6" />
+          <h2 className="text-4xl font-bold mb-8 text-gray-800">어떻게 데이터를 모았을까요?</h2>
+          <div className="space-y-6">
+            <div className="bg-blue-50 rounded-xl p-8">
+              <p className="text-2xl font-semibold text-blue-700 mb-4">📊 여당 지지율</p>
+              <p className="text-xl text-gray-700">중앙선거여론조사심의위원회 자료 활용</p>
+            </div>
+            <div className="bg-indigo-50 rounded-xl p-8">
+              <p className="text-2xl font-semibold text-indigo-700 mb-4">📈 대통령 지지율</p>
+              <p className="text-xl text-gray-700">리얼미터 통계 기사 활용</p>
+            </div>
+            <div className="bg-purple-50 rounded-xl p-8">
+              <p className="text-2xl font-semibold text-purple-700 mb-4">📅 조사 기간</p>
+              <p className="text-xl text-gray-700">2023년 11월 첫 주 ~ 2024년 12월 첫 주</p>
+              <p className="text-lg text-gray-600 mt-2">(총 13개월간의 데이터)</p>
+            </div>
+          </div>
+        </div>
+      )
+    },
+    // Slide 6: 산점도 결과
+    {
+      title: "산점도 결과",
+      content: (
+        <div className="flex flex-col justify-center h-full px-12">
+          <h2 className="text-4xl font-bold mb-8 text-gray-800 text-center">📊 산점도 그래프</h2>
+          <div className="bg-white rounded-2xl p-8 shadow-lg">
+            <img 
+              src="https://i.imgur.com/placeholder.png" 
+              alt="산점도" 
+              className="w-full h-auto"
+              style={{display: 'none'}}
+            />
+            <div className="relative w-full" style={{height: '500px'}}>
+              <svg viewBox="0 0 800 500" className="w-full h-full">
+                {/* 축 */}
+                <line x1="80" y1="450" x2="750" y2="450" stroke="#333" strokeWidth="2"/>
+                <line x1="80" y1="450" x2="80" y2="50" stroke="#333" strokeWidth="2"/>
+                
+                {/* X축 레이블 */}
+                <text x="400" y="490" textAnchor="middle" className="text-sm fill-gray-700">여당 지지율 (%)</text>
+                {[22, 26, 30, 34, 38].map(val => (
+                  <text key={val} x={80 + (val - 22) * 35} y="470" textAnchor="middle" className="text-xs fill-gray-600">{val}</text>
+                ))}
+                
+                {/* Y축 레이블 */}
+                <text x="40" y="250" textAnchor="middle" transform="rotate(-90 40 250)" className="text-sm fill-gray-700">대통령 지지율 (%)</text>
+                {[0, 10, 20, 30, 40].map(val => (
+                  <text key={val} x="70" y={450 - val * 10} textAnchor="end" className="text-xs fill-gray-600">{val}</text>
+                ))}
+                
+                {/* 데이터 포인트 */}
+                <circle cx="220" cy="270" r="6" fill="#3B82F6"/>
+                <circle cx="360" cy="270" r="6" fill="#3B82F6"/>
+                <circle cx="430" cy="170" r="6" fill="#3B82F6"/>
+                <circle cx="480" cy="130" r="6" fill="#3B82F6"/>
+                <circle cx="500" cy="120" r="6" fill="#3B82F6"/>
+                <circle cx="520" cy="90" r="6" fill="#3B82F6"/>
+                <circle cx="540" cy="100" r="6" fill="#3B82F6"/>
+                <circle cx="560" cy="70" r="6" fill="#3B82F6"/>
+                <circle cx="580" cy="50" r="6" fill="#3B82F6"/>
+                <circle cx="600" cy="60" r="6" fill="#3B82F6"/>
+                <circle cx="620" cy="80" r="6" fill="#3B82F6"/>
+                <circle cx="640" cy="90" r="6" fill="#3B82F6"/>
+                <circle cx="700" cy="40" r="6" fill="#3B82F6"/>
+                
+                {/* 추세선 */}
+                <line x1="220" y1="280" x2="700" y2="60" stroke="#3B82F6" strokeWidth="2" strokeDasharray="5,5" opacity="0.5"/>
+              </svg>
+            </div>
+            <p className="text-center text-xl text-gray-600 mt-6">
+              ↗️ 오른쪽 위로 올라가는 패턴 관찰됨
+            </p>
+          </div>
+        </div>
+      )
+    },
+    // Slide 7: 산점도 결과 분석
+    {
+      title: "산점도 결과 분석",
+      content: (
+        <div className="flex flex-col justify-center h-full px-12">
+          <TrendingUp className="w-20 h-20 text-green-500 mb-6" />
+          <h2 className="text-4xl font-bold mb-8 text-gray-800">그래프가 말해주는 것</h2>
+          <div className="space-y-6">
+            <div className="bg-green-50 border-l-4 border-green-500 rounded-xl p-8">
+              <p className="text-2xl font-semibold text-green-700 mb-4">✅ 양의 상관관계 확인!</p>
+              <p className="text-xl text-gray-700">대통령 지지율이 높을 때 → 여당 지지율도 높음</p>
+              <p className="text-xl text-gray-700">대통령 지지율이 낮을 때 → 여당 지지율도 낮음</p>
+            </div>
+            <div className="bg-blue-50 rounded-xl p-8">
+              <p className="text-2xl font-semibold text-blue-700 mb-4">📈 구체적인 예시</p>
+              <div className="space-y-3 text-lg text-gray-700">
+                <p>• 2024년 3월: 대통령 39.17% / 여당 38.6% (둘 다 높음)</p>
+                <p>• 2024년 12월: 대통령 26.11% / 여당 17.3% (둘 다 낮음)</p>
+                <p className="mt-4 font-semibold text-blue-600">→ 두 지지율이 함께 움직이는 패턴!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+    },
+    // Slide 8: 가설과 실제 결과 비교
+    {
+      title: "가설과 실제 결과 비교",
+      content: (
+        <div className="flex flex-col justify-center h-full px-12">
+          <CheckCircle className="w-24 h-24 text-green-500 mb-8 mx-auto" />
+          <h2 className="text-4xl font-bold mb-8 text-gray-800 text-center">가설 검증 결과</h2>
+          <div className="max-w-4xl mx-auto space-y-8">
+            <div className="bg-yellow-50 border-2 border-yellow-400 rounded-xl p-8">
+              <p className="text-2xl font-semibold text-yellow-700 mb-3">💭 우리의 가설</p>
+              <p className="text-xl text-gray-700">"대통령 지지율이 하락하면 여당 지지율도 하락할 것이다"</p>
+            </div>
+            <div className="text-center text-5xl">⬇️</div>
+            <div className="bg-green-50 border-2 border-green-500 rounded-xl p-8">
+              <p className="text-2xl font-semibold text-green-700 mb-3">✅ 실제 결과</p>
+              <p className="text-xl text-gray-700">가설이 맞았습니다! 양의 상관관계가 명확하게 나타났어요.</p>
+            </div>
+            <div className="bg-blue-100 rounded-xl p-6 text-center">
+              <p className="text-2xl font-bold text-blue-700">🎉 가설 검증 성공!</p>
+            </div>
+          </div>
+        </div>
+      )
+    },
+    // Slide 9: 이런 결과가 나온 이유
+    {
+      title: "이런 결과가 나온 이유",
+      content: (
+        <div className="flex flex-col justify-center h-full px-12">
+          <AlertCircle className="w-20 h-20 text-purple-500 mb-6" />
+          <h2 className="text-4xl font-bold mb-8 text-gray-800">왜 이런 결과가 나왔을까요?</h2>
+          <div className="grid grid-cols-2 gap-6">
+            <div className="bg-purple-50 rounded-xl p-6">
+              <p className="text-xl font-semibold text-purple-700 mb-3">🤝 정치적 연대감</p>
+              <p className="text-lg text-gray-700">대통령과 여당을 하나의 팀으로 인식</p>
+            </div>
+            <div className="bg-indigo-50 rounded-xl p-6">
+              <p className="text-xl font-semibold text-indigo-700 mb-3">⚖️ 책임 공유</p>
+              <p className="text-lg text-gray-700">대통령의 정책에 여당도 함께 책임이 있다고 생각</p>
+            </div>
+            <div className="bg-blue-50 rounded-xl p-6">
+              <p className="text-xl font-semibold text-blue-700 mb-3">📺 미디어 영향</p>
+              <p className="text-lg text-gray-700">뉴스에서 '대통령과 여당'을 함께 언급</p>
+            </div>
+            <div className="bg-cyan-50 rounded-xl p-6">
+              <p className="text-xl font-semibold text-cyan-700 mb-3">🎯 정치적 정체성</p>
+              <p className="text-lg text-gray-700">지지/반대 성향이 함께 작용</p>
+            </div>
+          </div>
+        </div>
+      )
+    },
+    // Slide 10: 연구의 장점과 개선점
+    {
+      title: "연구의 장점과 개선점",
+      content: (
+        <div className="flex flex-col justify-center h-full px-12">
+          <h2 className="text-4xl font-bold mb-8 text-gray-800 text-center">우리 연구의 평가</h2>
+          <div className="grid grid-cols-2 gap-8">
+            <div>
+              <div className="flex items-center mb-4">
+                <CheckCircle className="w-12 h-12 text-green-500 mr-3" />
+                <h3 className="text-2xl font-bold text-green-700">잘한 점</h3>
+              </div>
+              <div className="space-y-4">
+                <div className="bg-green-50 rounded-lg p-4">
+                  <p className="text-lg text-gray-700">✨ 공신력 있는 자료 사용</p>
+                </div>
+                <div className="bg-green-50 rounded-lg p-4">
+                  <p className="text-lg text-gray-700">✨ 13개월의 충분한 기간</p>
+                </div>
+                <div className="bg-green-50 rounded-lg p-4">
+                  <p className="text-lg text-gray-700">✨ 일관된 측정 방법</p>
+                </div>
+                <div className="bg-green-50 rounded-lg p-4">
+                  <p className="text-lg text-gray-700">✨ 명확한 가설 설정</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center mb-4">
+                <AlertCircle className="w-12 h-12 text-orange-500 mr-3" />
+                <h3 className="text-2xl font-bold text-orange-700">개선할 점</h3>
+              </div>
+              <div className="space-y-4">
+                <div className="bg-orange-50 rounded-lg p-4">
+                  <p className="text-lg text-gray-700">🔍 상관관계 ≠ 인과관계</p>
+                </div>
+                <div className="bg-orange-50 rounded-lg p-4">
+                  <p className="text-lg text-gray-700">🔍 상관계수 계산 추가</p>
+                </div>
+                <div className="bg-orange-50 rounded-lg p-4">
+                  <p className="text-lg text-gray-700">🔍 다른 변수도 고려</p>
+                </div>
+                <div className="bg-orange-50 rounded-lg p-4">
+                  <p className="text-lg text-gray-700">🔍 특정 사건 영향 분석</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+    },
+    // Slide 11: 추가로 생각해볼 만한 질문
+    {
+      title: "추가 탐구 주제",
+      content: (
+        <div className="flex flex-col justify-center h-full px-12">
+          <HelpCircle className="w-20 h-20 text-blue-500 mb-6" />
+          <h2 className="text-4xl font-bold mb-8 text-gray-800">더 연구해볼 수 있는 주제들</h2>
+          <div className="grid grid-cols-2 gap-6">
+            <div className="bg-blue-50 rounded-xl p-6">
+              <p className="text-xl font-semibold text-blue-700 mb-2">1️⃣ 야당과의 비교</p>
+              <p className="text-base text-gray-700">대통령 지지율 하락 시 야당 지지율은?</p>
+            </div>
+            <div className="bg-indigo-50 rounded-xl p-6">
+              <p className="text-xl font-semibold text-indigo-700 mb-2">2️⃣ 시간차 효과</p>
+              <p className="text-base text-gray-700">어느 쪽이 먼저 변화할까?</p>
+            </div>
+            <div className="bg-purple-50 rounded-xl p-6">
+              <p className="text-xl font-semibold text-purple-700 mb-2">3️⃣ 지역별 차이</p>
+              <p className="text-base text-gray-700">지역마다 패턴이 다를까?</p>
+            </div>
+            <div className="bg-pink-50 rounded-xl p-6">
+              <p className="text-xl font-semibold text-pink-700 mb-2">4️⃣ 역대 정부 비교</p>
+              <p className="text-base text-gray-700">이전 정부에서도 같은 패턴?</p>
+            </div>
+            <div className="bg-cyan-50 rounded-xl p-6">
+              <p className="text-xl font-semibold text-cyan-700 mb-2">5️⃣ 특정 사건 영향</p>
+              <p className="text-base text-gray-700">중요 사건 후 변화는?</p>
+            </div>
+            <div className="bg-teal-50 rounded-xl p-6">
+              <p className="text-xl font-semibold text-teal-700 mb-2">6️⃣ 연령대별 차이</p>
+              <p className="text-base text-gray-700">세대별로 다른 패턴?</p>
+            </div>
+          </div>
+        </div>
+      )
+    },
+    // Slide 12: 느낀점
+    {
+      title: "프로젝트를 마치며",
+      content: (
+        <div className="flex flex-col items-center justify-center h-full px-12">
+          <Heart className="w-24 h-24 text-red-500 mb-8" />
+          <h2 className="text-4xl font-bold mb-12 text-gray-800">프로젝트를 진행하며 느낀 점</h2>
+          <div className="bg-gradient-to-r from-red-50 to-pink-50 rounded-2xl p-12 max-w-4xl">
+            <p className="text-2xl text-gray-800 leading-relaxed text-center">
+              평소 관심 있던 주제를 가지고 직접 통계를 살펴보면서 탐구해본 것이 <span className="font-bold text-red-600">상당히 재밌었습니다.</span>
+            </p>
+            <p className="text-2xl text-gray-800 leading-relaxed text-center mt-8">
+              또한, 가설이 어느 정도 들어맞아서 <span className="font-bold text-pink-600">기분이 좋았습니다.</span>
+            </p>
+          </div>
+          <div className="mt-12 text-center">
+            <p className="text-3xl font-bold text-gray-700">감사합니다! 🎉</p>
+          </div>
+        </div>
+      )
+    }
+  ];
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const goToSlide = (index) => {
+    setCurrentSlide(index);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 p-8">
+      <div className="max-w-7xl mx-auto">
+        {/* Main Slide Area */}
+        <div className="bg-white rounded-3xl shadow-2xl overflow-hidden" style={{ minHeight: '600px' }}>
+          <div className="p-12" style={{ minHeight: '600px' }}>
+            {slides[currentSlide].content}
+          </div>
+        </div>
+
+        {/* Navigation Controls */}
+        <div className="mt-8 flex items-center justify-between">
+          <button
+            onClick={prevSlide}
+            className="flex items-center space-x-2 bg-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:bg-blue-50"
+            disabled={currentSlide === 0}
+          >
+            <ChevronLeft className="w-6 h-6" />
+            <span className="font-semibold">이전</span>
+          </button>
+
+          <div className="flex items-center space-x-2">
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                className={`w-3 h-3 rounded-full transition-all ${
+                  currentSlide === index
+                    ? 'bg-blue-600 w-8'
+                    : 'bg-gray-300 hover:bg-gray-400'
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            onClick={nextSlide}
+            className="flex items-center space-x-2 bg-white px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:bg-blue-50"
+            disabled={currentSlide === slides.length - 1}
+          >
+            <span className="font-semibold">다음</span>
+            <ChevronRight className="w-6 h-6" />
+          </button>
+        </div>
+
+        {/* Slide Counter */}
+        <div className="mt-4 text-center text-gray-600 font-semibold">
+          {currentSlide + 1} / {slides.length}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default PresentationApp;
+
